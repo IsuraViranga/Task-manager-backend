@@ -1,7 +1,7 @@
 const prisma = require("../utils/prisma");
 
 
-// ✅ CREATE TASK
+//  CREATE TASK
 exports.createTask = async (req, res) => {
   try {
     const { title, description, dueDate } = req.body;
@@ -27,7 +27,7 @@ exports.createTask = async (req, res) => {
 };
 
 
-// ✅ GET USER TASKS
+// GET USER TASKS
 exports.getTasks = async (req, res) => {
   try {
     const tasks = await prisma.task.findMany({
@@ -46,7 +46,7 @@ exports.getTasks = async (req, res) => {
 };
 
 
-// ✅ UPDATE TASK
+// UPDATE TASK
 exports.updateTask = async (req, res) => {
   try {
     const taskId = parseInt(req.params.id);
@@ -77,7 +77,7 @@ exports.updateTask = async (req, res) => {
 };
 
 
-// ✅ DELETE TASK (User own | Admin any)
+// DELETE TASK (User own | Admin any)
 exports.deleteTask = async (req, res) => {
   try {
     const taskId = parseInt(req.params.id);
@@ -104,7 +104,7 @@ exports.deleteTask = async (req, res) => {
   }
 };
 
-// ✅ ADMIN DELETE ANY USER TASK (TRY/CATCH ADDED)
+// ADMIN DELETE ANY USER TASK (TRY/CATCH ADDED)
 exports.adminDeleteUserTask = async (req, res) => {
   try {
     const id = Number(req.params.id);
@@ -120,7 +120,7 @@ exports.adminDeleteUserTask = async (req, res) => {
   }
 };
 
-// ✅ ADMIN GET ALL USERS (TRY/CATCH ADDED)
+// ADMIN GET ALL USERS (TRY/CATCH ADDED)
 exports.getAllUsers = async (req, res) => {
   try {
     const users = await prisma.user.findMany({
@@ -139,7 +139,7 @@ exports.getAllUsers = async (req, res) => {
   }
 };
 
-// ✅ ADMIN GET SPECIFIC USER TASKS (TRY/CATCH ADDED)
+// ADMIN GET SPECIFIC USER TASKS (TRY/CATCH ADDED)
 exports.getUserTasksByAdmin = async (req, res) => {
   try {
     const userId = Number(req.params.userId);

@@ -2,7 +2,7 @@ const prisma = require("../utils/prisma");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
-// ✅ REGISTER
+// REGISTER
 exports.register = async (req, res) => {
   try {
     console.log("📥 Register request body:", req.body);
@@ -19,14 +19,14 @@ exports.register = async (req, res) => {
         .json({ message: "Name, email, and password are required" });
     }
 
-    // ✅ Validate role (ONLY admin or user allowed)
+    // Validate role (ONLY admin or user allowed)
     let userRole = "user"; // default
 
     if (role && role === "admin") {
       userRole = "admin";
     }
 
-    // ✅ Check if user exists
+    // Check if user exists
     const existingUser = await prisma.user.findUnique({
       where: { email },
     });
@@ -35,10 +35,10 @@ exports.register = async (req, res) => {
       return res.status(400).json({ message: "Email already exists" });
     }
 
-    // ✅ Hash password
+    // Hash password
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // ✅ Create user with role
+    //  Create user with role
     const user = await prisma.user.create({
       data: {
         name,
@@ -63,7 +63,7 @@ exports.register = async (req, res) => {
   }
 };
 
-// ✅ LOGIN
+//  LOGIN
 exports.login = async (req, res) => {
   try {
     console.log("📥 Login request body:", req.body);

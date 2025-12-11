@@ -1,7 +1,7 @@
 
 const jwt = require("jsonwebtoken");
 
-// ✅ NORMAL AUTH (USER + ADMIN)
+//  NORMAL AUTH (USER + ADMIN)
 const auth = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
@@ -18,7 +18,7 @@ const auth = async (req, res, next) => {
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    req.user = decoded; // ✅ { id, role }
+    req.user = decoded; //  { id, role }
     next();
   } catch (err) {
     console.error("❌ Token verification failed:", err.message);
@@ -26,7 +26,7 @@ const auth = async (req, res, next) => {
   }
 };
 
-// ✅ ADMIN-ONLY MIDDLEWARE
+// ADMIN-ONLY MIDDLEWARE
 const isAdmin = (req, res, next) => {
   if (req.user?.role !== "admin") {
     return res.status(403).json({ error: "Admin access only" });
